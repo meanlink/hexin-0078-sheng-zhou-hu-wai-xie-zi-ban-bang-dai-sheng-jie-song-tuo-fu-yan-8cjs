@@ -32,6 +32,12 @@ def detail(key:int,_user=Depends(allow())):
         return trials.detail(conn,key)
 
 
+@router.get("/board-trials/{key}/kit")
+def kit(key:int,_user=Depends(allow())):
+    with transaction() as conn:
+        return kit_desk.verify(conn,key)
+
+
 @router.post("/board-trials/{key}/pack",status_code=201)
 def packing(key:int,body:KitInput,user=Depends(allow("admin"))):
     with transaction() as conn:
